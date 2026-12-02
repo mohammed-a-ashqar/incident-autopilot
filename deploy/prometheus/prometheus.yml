@@ -1,0 +1,7 @@
+global: { scrape_interval: 15s }
+rule_files: [alerts.yml]
+alerting:
+  alertmanagers: [{ static_configs: [{ targets: ["alertmanager:9093"] }] }]
+scrape_configs:
+  - job_name: autopilot
+    static_configs: [{ targets: ["autopilot:9095"] }]

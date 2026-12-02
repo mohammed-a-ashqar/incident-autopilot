@@ -1,0 +1,10 @@
+route:
+  receiver: autopilot
+  group_by: [alertname, service]
+  group_wait: 10s
+  group_interval: 1m
+receivers:
+  - name: autopilot
+    webhook_configs:
+      - url: http://autopilot:9095/webhook
+        send_resolved: true

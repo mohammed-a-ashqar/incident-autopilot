@@ -1,0 +1,23 @@
+dry_run: true                    # flip to false only after reviewing every runbook below
+correlation_window_minutes: 15
+max_actions_per_hour: 6          # hard cap: automation never loops
+
+# Which services depend on which: an alert on a dependency joins the same incident.
+dependencies:
+  api: [postgres, redis, auth]
+  worker: [postgres, redis]
+  web: [api]
+
+runbooks:
+  HighErrorRate:
+    command: kubectl rollout restart deployment/{service} -n prod
+    cooldown_minutes: 15
+  PodCrashLooping:
+    command: kubectl rollout undo deployment/{service} -n prod
+    cooldown_minutes: 30
+  QueueBacklog:
+    command: kubectl scale deployment/{service} -n prod --replicas=6
+    cooldown_minutes: 20
+  DiskAlmostFull:
+    command: journalctl --vacuum-time=3d
+    cooldown_minutes: 120

@@ -1,0 +1,13 @@
+{
+  "title": "Incident autopilot",
+  "schemaVersion": 39,
+  "panels": [
+    {"type": "stat", "title": "Open incidents", "gridPos": {"x": 0, "y": 0, "w": 6, "h": 4},
+     "targets": [{"expr": "autopilot_open_incidents"}]},
+    {"type": "timeseries", "title": "Alerts received vs automated actions", "gridPos": {"x": 6, "y": 0, "w": 18, "h": 8},
+     "targets": [{"expr": "sum(rate(autopilot_alerts_total{status=\"firing\"}[5m]))", "legendFormat": "alerts"},
+                 {"expr": "sum(increase(autopilot_actions_total[5m]))", "legendFormat": "automated actions"}]},
+    {"type": "bargauge", "title": "Runbook actions by type", "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+     "targets": [{"expr": "sum by (runbook, executed) (autopilot_actions_total)"}]}
+  ]
+}
